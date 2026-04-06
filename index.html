@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>APREO - Trade-Specific Apprenticeship Matching</title>
+<meta name="description" content="Apreo helps employers find apprentice-ready candidates through trade-specific matching based on certifications, availability, and work type.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface": "#edf8ff",
+            "surface-container-highest": "#cde0ea",
+            "inverse-on-surface": "#929fa6",
+            "on-tertiary-fixed-variant": "#790019",
+            "error-container": "#f74b6d",
+            "on-secondary": "#fff2ce",
+            "tertiary-container": "#ff9193",
+            "on-tertiary": "#ffefee",
+            "primary-fixed-dim": "#6c8cff",
+            "on-secondary-fixed-variant": "#645300",
+            "tertiary-fixed": "#ff9193",
+            "primary-fixed": "#809bff",
+            "on-primary-container": "#001b61",
+            "secondary-dim": "#5f4e00",
+            "on-surface": "#243036",
+            "outline": "#6c7980",
+            "on-error-container": "#510017",
+            "on-tertiary-container": "#680014",
+            "surface-tint": "#004be2",
+            "on-background": "#243036",
+            "on-primary": "#f2f1ff",
+            "tertiary-fixed-dim": "#ff7a7e",
+            "surface-container": "#dbebf4",
+            "inverse-surface": "#041015",
+            "secondary-fixed-dim": "#edc600",
+            "inverse-primary": "#6889ff",
+            "outline-variant": "#a2afb6",
+            "error": "#b41340",
+            "on-tertiary-fixed": "#3a0007",
+            "on-secondary-container": "#594a00",
+            "secondary-fixed": "#fdd400",
+            "surface-container-high": "#d4e5ef",
+            "surface-container-low": "#e4f3fc",
+            "surface-dim": "#c3d7e3",
+            "surface-bright": "#edf8ff",
+            "on-secondary-fixed": "#433700",
+            "on-primary-fixed-variant": "#002376",
+            "on-surface-variant": "#515d64",
+            "surface-container-lowest": "#ffffff",
+            "primary-container": "#809bff",
+            "primary": "#004be2",
+            "background": "#edf8ff",
+            "secondary-container": "#fdd400",
+            "surface-variant": "#cde0ea",
+            "on-primary-fixed": "#000000",
+            "tertiary-dim": "#a30025",
+            "primary-dim": "#0041c7",
+            "secondary": "#6d5a00",
+            "on-error": "#ffefef",
+            "tertiary": "#b9002c",
+            "error-dim": "#a70138"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "fontFamily": {
+            "headline": ["Space Grotesk"],
+            "body": ["Manrope"],
+            "label": ["Manrope"]
+          }
+        },
+      },
+    }
+</script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .text-outline-white {
+      -webkit-text-stroke: 1px white;
+      color: transparent;
+    }
+    .back-out-easing {
+      transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .asymmetric-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: repeat(12, 60px);
+    }
+    body {
+      min-height: max(884px, 100dvh);
+    }
+</style>
+</head>
+<body class="bg-surface font-body text-on-surface selection:bg-secondary-container">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-50 bg-[#2962FF] dark:bg-[#2962FF] w-full">
+<div class="flex justify-between items-center px-6 py-4 w-full max-w-[1440px] mx-auto">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-white text-2xl">grid_view</span>
+<h1 class="text-3xl font-black tracking-tighter text-white font-headline">APREO</h1>
+</div>
+<nav class="hidden md:flex gap-8 items-center font-headline font-bold text-sm">
+<a class="text-[#FFD600] underline decoration-4 underline-offset-8" href="#">THE GRID</a>
+<a class="text-white opacity-90 hover:bg-[#FFD600] hover:text-[#212121] transition-colors duration-150 px-2 py-1" href="#">FIND TRADE</a>
+<a class="text-white opacity-90 hover:bg-[#FFD600] hover:text-[#212121] transition-colors duration-150 px-2 py-1" href="#">SAFETY FIRST</a>
+</nav>
+<button class="bg-[#FFD600] text-[#212121] font-headline font-black px-6 py-2 rounded-lg hover:scale-95 transition-transform active:transition-transform duration-150">
+        Hire Apprentices
+</button>
+</div>
+</header>
+<main>
+<!-- Hero: Asymmetrical Kinetic Grid -->
+<section class="p-4 md:p-8">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-4 auto-rows-[minmax(150px,auto)]">
+<!-- Main Headline Block -->
+<div class="md:col-span-8 md:row-span-3 bg-primary p-8 md:p-12 flex flex-col justify-end relative overflow-hidden rounded-xl">
+<div class="absolute top-8 right-8 rotate-3 z-10">
+<span class="bg-tertiary-container text-on-tertiary-container px-4 py-2 font-headline font-bold text-sm rounded-md shadow-xl">MATCH. REVIEW. HIRE.</span>
+</div>
+<h2 class="text-5xl md:text-7xl font-headline font-bold leading-none text-white tracking-tighter mb-6">
+            TRADE-SPECIFIC APPRENTICESHIP MATCHING
+</h2>
+<p class="text-xl text-on-primary max-w-2xl font-medium opacity-90">
+            Apreo helps employers find apprentice-ready candidates through trade-specific matching based on certifications, availability, and work type.
+</p>
+</div>
+<!-- Image Block: Electrician -->
+<div class="md:col-span-4 md:row-span-2 bg-secondary-container rounded-xl overflow-hidden group">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="A professional and friendly male electrician in a clean blue work shirt, looking at the camera with a confident, natural smile in a modern industrial workshop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3EpHsPsycZ5zg0ymL2mzGFTatYe0dEah0V60-yT698B4oehBcM71Qn9iwkmJIATkbysvqC9b3gwxAgM-0qBm_rpUXpNfRMIf7TfFuaAR7VuJmaEGUUGuD0SC6hfHi0vaxYEKO6UORxr3HtbvN9NjzDdFSaAuedYO3kwWIkkbu8U-nlt55EspogbUwOJBTcTcGOrAuXjTWTp1MHerqnlHqK8psglvlt6u4wrelW9HHYfnoJAb7Zzvze4Dk3cqmzFS8dysViavJF0E">
+</div>
+<!-- CTA Block: Buttons -->
+<div class="md:col-span-4 md:row-span-1 bg-surface-container-highest p-6 rounded-xl flex flex-col justify-center gap-4">
+<button class="w-full bg-secondary-container text-on-secondary-container font-headline font-black py-4 rounded-xl hover:-translate-y-1 transition-transform back-out-easing shadow-lg">
+            Hire Apprentices
+</button>
+<button class="w-full border-2 border-primary text-primary font-headline font-black py-4 rounded-xl hover:bg-primary-container/10 transition-colors">
+            Partner as a Training Provider
+</button>
+</div>
+<!-- Sticker Block -->
+<div class="md:col-span-3 md:row-span-1 bg-tertiary p-6 rounded-xl flex items-center justify-center -rotate-1 shadow-2xl border-4 border-white">
+<span class="text-white font-headline font-black text-2xl text-center">LOCAL-FIRST<br>MATCHING</span>
+</div>
+<!-- Platform Screenshot Block -->
+<div class="md:col-span-6 md:row-span-3 bg-surface-container-low p-8 rounded-xl relative overflow-hidden border-t-4 border-primary">
+<div class="mb-6 flex items-center justify-between">
+<h3 class="font-headline font-black text-primary tracking-tight">EMPLOYER VIEW / DASHBOARD</h3>
+<div class="flex gap-2">
+<span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Live Feed</span>
+</div>
+</div>
+<div class="bg-white rounded-xl p-6 shadow-xl border border-primary/10 relative z-10">
+<div class="flex items-start gap-4 mb-6">
+<div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center overflow-hidden border-2 border-primary/20">
+<span class="material-symbols-outlined text-primary text-3xl">person</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h4 class="text-xl font-headline font-black text-on-surface">Jordan M.</h4>
+<span class="bg-green-100 text-green-700 text-[10px] font-black px-2 py-1 rounded-full">AVAILABLE NOW</span>
+</div>
+<p class="text-sm font-bold text-primary">Electrical Apprentice (Level 1)</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3 mb-6">
+<div class="bg-surface-container-low p-3 rounded-lg border border-surface-variant">
+<p class="text-[10px] text-on-surface-variant font-bold uppercase mb-1">Distance</p>
+<div class="flex items-center gap-1 text-on-surface font-black">
+<span class="material-symbols-outlined text-sm">near_me</span>
+        Local (5mi)
+</div>
+</div>
+<div class="bg-surface-container-low p-3 rounded-lg border border-surface-variant">
+<p class="text-[10px] text-on-surface-variant font-bold uppercase mb-1">Safety</p>
+<div class="flex items-center gap-1 text-on-surface font-black">
+<span class="material-symbols-outlined text-sm">verified_user</span>
+        OSHA 10
+</div>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 bg-primary text-white text-xs font-black py-3 rounded-lg">Shortlist Candidate</button>
+<button class="px-3 border border-primary/20 text-primary rounded-lg">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+</div>
+<div class="absolute -bottom-8 -right-8 w-48 h-48 bg-primary/5 rounded-full blur-3xl"></div>
+</div>
+<!-- Image Block: Contractor -->
+<div class="md:col-span-3 md:row-span-2 bg-surface-variant rounded-xl overflow-hidden">
+<img class="w-full h-full object-cover" alt="A focused female general contractor in a hard hat looking at architectural plans on a tablet in a bright construction site" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCR-7ahhdrmMMeHDRrHM0wofAWSk8Dca4XJBzsllR2Fme5pVyxa8py6mIU7hrmpSK3T3IXgOPe0czFO-M55JmbEszLshHCxF-jIdDJOq0ipYkedp-F2HZwMzPgkvbvIEWFBZcKW9vIW1nlcw6ibjvw5u0sPEWZJXLHE4bjrN0qb1RZheow438f2CHo5SXF0-uCwBvgh9MxrC8kDMrEFbNvDvB-fHL0hvhFM34knBVzGhBHuHlNcOL-7zdJ7ePydOyEYf-VG1wkNlZo">
+</div>
+<!-- Sticker Block 2 -->
+<div class="md:col-span-3 md:row-span-1 bg-secondary-container p-6 rounded-xl flex items-center justify-center rotate-2 border-4 border-primary shadow-2xl">
+<span class="text-on-secondary-container font-headline font-black text-xl text-center">READINESS-BASED<br>PROFILES</span>
+</div>
+</div>
+</section>
+<!-- Problem Section -->
+<section class="py-20 px-4 md:px-8 bg-surface-container-low">
+<div class="max-w-7xl mx-auto">
+<h2 class="text-4xl md:text-6xl font-headline font-black mb-16 tracking-tight text-center md:text-left">
+          HIRING APPRENTICES IS <br><span class="text-primary italic">STILL TOO MANUAL.</span>
+</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="bg-primary text-white p-8 rounded-xl h-80 flex flex-col justify-between">
+<span class="material-symbols-outlined text-4xl">query_stats</span>
+<div>
+<h4 class="text-2xl font-headline font-bold mb-2">Fragmentation</h4>
+<p class="text-on-primary/80">Candidates are scattered across colleges, job boards, and emails with no standardized data.</p>
+</div>
+</div>
+<div class="bg-secondary-container text-on-secondary-container p-8 rounded-xl h-80 flex flex-col justify-between mt-0 md:mt-8">
+<span class="material-symbols-outlined text-4xl">history_toggle_off</span>
+<div>
+<h4 class="text-2xl font-headline font-bold mb-2">Time Drain</h4>
+<p class="text-on-secondary-container/80">HR spent days manually verifying CSCS cards and basic safety training levels.</p>
+</div>
+</div>
+<div class="bg-tertiary text-white p-8 rounded-xl h-80 flex flex-col justify-between mt-0 md:mt-16">
+<span class="material-symbols-outlined text-4xl">wrong_location</span>
+<div>
+<h4 class="text-2xl font-headline font-bold mb-2">Poor Matches</h4>
+<p class="text-on-tertiary/80">Hiring based on proximity rather than specific trade aptitude leads to high churn rates.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- How It Works -->
+<section class="py-24 px-4 md:px-8">
+<div class="max-w-7xl mx-auto space-y-24">
+<div>
+<h3 class="text-secondary font-headline font-black mb-12 flex items-center gap-4">
+<span class="h-1 w-12 bg-secondary"></span> FOR EMPLOYERS
+</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+<div class="space-y-6">
+<div class="text-7xl font-headline font-black text-primary/10">01</div>
+<h4 class="text-2xl font-headline font-bold">Define the Grid</h4>
+<p class="text-on-surface-variant">Post your trade requirements, location, and necessary certifications in minutes.</p>
+</div>
+<div class="space-y-6">
+<div class="text-7xl font-headline font-black text-primary/10">02</div>
+<h4 class="text-2xl font-headline font-bold">Review Readiness</h4>
+<p class="text-on-surface-variant">Browse pre-vetted candidates matched exactly to your project's specific needs.</p>
+</div>
+<div class="space-y-6">
+<div class="text-7xl font-headline font-black text-primary/10">03</div>
+<h4 class="text-2xl font-headline font-bold">Hire & Track</h4>
+<p class="text-on-surface-variant">Onboard the right talent and monitor their training progress through the APREO dashboard.</p>
+</div>
+</div>
+</div>
+<div class="bg-primary p-12 rounded-xl text-white">
+<h3 class="font-headline font-black mb-12 flex items-center gap-4">
+<span class="h-1 w-12 bg-white"></span> FOR TRAINING PROVIDERS
+</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-secondary-container">cloud_upload</span>
+<div>
+<h5 class="font-headline font-bold mb-2">Sync Talent</h5>
+<p class="opacity-80 text-sm">Upload your student cohorts to our secure database for visibility.</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-secondary-container">handshake</span>
+<div>
+<h5 class="font-headline font-bold mb-2">Employer Link</h5>
+<p class="opacity-80 text-sm">Directly connect your graduates with relevant local hiring opportunities.</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-secondary-container">monitoring</span>
+<div>
+<h5 class="font-headline font-bold mb-2">Placement Success</h5>
+<p class="opacity-80 text-sm">Track placement rates and feedback to optimize your curriculum.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Comparison Section -->
+<section class="py-24 px-4 md:px-8 bg-surface-container-highest">
+<div class="max-w-5xl mx-auto">
+<h2 class="text-4xl font-headline font-black text-center mb-16">PRECISION MATCHING ENGINE</h2>
+<div class="flex flex-col md:flex-row gap-8 items-center justify-center">
+<!-- Candidate Card -->
+<div class="w-full md:w-80 bg-white p-6 rounded-xl shadow-xl transform -rotate-2 hover:rotate-0 transition-transform">
+<div class="flex items-center gap-4 mb-6">
+<div class="w-12 h-12 rounded-full bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover" alt="Profile headshot of a professional young man" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8pm2Q5jziQGgJkaQ547KN3fR1OpI2W9uyofNntHvCil7Y_0Vfn-KK4IfLV3NoD7t7wDY7B9Sh95MH--aGE4qQIGeY2Vcg1cxrd69flqZvvKjdKUTfe8Smcn-NoC7B_pMEMarcYjkvkM1BxAH9Qu0jIapy567RNEkh7_gVFrDFT9pr-fTWnxPla2vajv9cs0dyO_saKnoRguwWMby5Wv6E-NFilkYcZzqKSiWuHPVdWPlEPcVPSBtJXZpCWDS4WsIAuQQMlbxqb_0">
+</div>
+<div>
+<div class="text-sm font-headline font-black">Alex Rivera</div>
+<div class="text-xs text-on-surface-variant">Plumbing Apprentice (L2)</div>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between text-xs">
+<span>Certifications</span>
+<span class="text-primary font-bold">CSCS Green Card</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-primary w-4/5 h-full"></div>
+</div>
+<div class="flex flex-wrap gap-2 pt-2">
+<span class="text-[10px] bg-secondary-container px-2 py-1 rounded">Melbourne SE1</span>
+<span class="text-[10px] bg-surface-container px-2 py-1 rounded">Manual Handling</span>
+</div>
+</div>
+</div>
+<div class="hidden md:flex flex-col items-center gap-2">
+<span class="material-symbols-outlined text-primary text-4xl">compare_arrows</span>
+<span class="font-headline font-black text-primary">MATCH</span>
+</div>
+<!-- Requirement Card -->
+<div class="w-full md:w-80 bg-primary p-6 rounded-xl shadow-xl transform rotate-2 hover:rotate-0 transition-transform text-white">
+<div class="flex items-center gap-4 mb-6">
+<div class="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center">
+<span class="material-symbols-outlined">apartment</span>
+</div>
+<div>
+<div class="text-sm font-headline font-black">BuildCorp Ltd</div>
+<div class="text-xs opacity-70">Major Site Upgrade</div>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between text-xs">
+<span>Seeking</span>
+<span class="text-secondary-container font-bold">Plumber (Entry)</span>
+</div>
+<div class="h-12 border border-white/20 rounded-lg flex items-center justify-center p-2 text-center text-[10px] italic">
+                "Needs valid site card and own basic tools."
+</div>
+<div class="flex flex-wrap gap-2 pt-2">
+<span class="text-[10px] bg-white/10 px-2 py-1 rounded">Immediate Start</span>
+<span class="text-[10px] bg-white/10 px-2 py-1 rounded">Central CBD</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Pilot Section -->
+<section class="py-24 px-4 md:px-8">
+<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Employers Card -->
+<div class="bg-secondary-container p-12 rounded-xl relative overflow-hidden group">
+<div class="relative z-10">
+<h2 class="text-4xl font-headline font-black mb-6">READY TO SCALE YOUR TEAM?</h2>
+<p class="text-on-secondary-container/80 mb-8 max-w-sm">Join the 50+ firms already using Apreo to source high-quality apprentices for Q4 projects.</p>
+<form class="space-y-4">
+<input class="w-full bg-white border-none rounded-lg p-4 focus:ring-4 focus:ring-primary/20" placeholder="Work Email" type="email">
+<button type="submit" class="w-full bg-on-secondary-container text-white font-headline font-black py-4 rounded-lg hover:scale-95 transition-transform">Request Early Access</button>
+</form>
+</div>
+<span class="material-symbols-outlined absolute -bottom-10 -right-10 text-[200px] text-on-secondary-container/5 -rotate-12 group-hover:rotate-0 transition-transform duration-700">construction</span>
+</div>
+<!-- Training Providers Card -->
+<div class="bg-surface-container-highest p-12 rounded-xl relative overflow-hidden group">
+<div class="relative z-10">
+<h2 class="text-4xl font-headline font-black mb-6 text-primary">BOOST YOUR PLACEMENT %</h2>
+<p class="text-on-surface-variant mb-8 max-w-sm">Connect your top students with vetted employers looking for exactly what you teach.</p>
+<form class="space-y-4">
+<input class="w-full bg-white border-none rounded-lg p-4 focus:ring-4 focus:ring-primary/20" placeholder="College / Training Center Name" type="text">
+<button type="submit" class="w-full border-2 border-primary text-primary font-headline font-black py-4 rounded-lg hover:bg-primary hover:text-white transition-all">Join Partner Waitlist</button>
+</form>
+</div>
+<span class="material-symbols-outlined absolute -bottom-10 -right-10 text-[200px] text-primary/5 -rotate-12 group-hover:rotate-0 transition-transform duration-700">school</span>
+</div>
+</div>
+</section>
+<!-- FAQ -->
+<section class="py-24 px-4 md:px-8 bg-surface">
+<div class="max-w-3xl mx-auto">
+<h3 class="text-3xl font-headline font-black mb-12 text-center underline decoration-secondary decoration-8 underline-offset-4">COMMON QUESTIONS</h3>
+<div class="space-y-4">
+<details class="group bg-surface-container rounded-xl">
+<summary class="list-none p-6 cursor-pointer flex justify-between items-center font-headline font-bold">
+              Is this a recruitment agency?
+              <span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="px-6 pb-6 text-on-surface-variant">
+              No, we are a matching platform. We provide the tools for direct connection between employers and candidate sources (colleges, centers) without the heavy middleman fees.
+</div>
+</details>
+<details class="group bg-surface-container rounded-xl">
+<summary class="list-none p-6 cursor-pointer flex justify-between items-center font-headline font-bold">
+              How do you verify certifications?
+              <span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="px-6 pb-6 text-on-surface-variant">
+              We integrate with major industry databases to verify CSCS cards and NVQ progress in real-time, giving employers total confidence.
+</div>
+</details>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-[#212121] dark:bg-[#121212] p-12">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 w-full px-8 py-16 max-w-[1440px] mx-auto">
+<div class="space-y-8">
+<div class="text-5xl font-black text-[#FFD600] opacity-20 font-headline">APREO</div>
+<p class="text-white max-w-xs font-body">Connecting the next generation of builders to the leaders of today. No friction, just trades.</p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full bg-[#FFD600]/10 flex items-center justify-center hover:bg-[#FFD600] group transition-colors" href="#">
+<span class="material-symbols-outlined text-[#FFD600] group-hover:text-black">share</span>
+</a>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-8">
+<div class="space-y-4">
+<h5 class="text-[#FFD600] font-headline font-bold uppercase tracking-widest text-xs">The Grid</h5>
+<ul class="space-y-2">
+<li><a class="text-white font-headline font-bold hover:skew-x-2 hover:text-[#FFD600] transition-all inline-block" href="#">The Grid</a></li>
+<li><a class="text-white font-headline font-bold hover:skew-x-2 hover:text-[#FFD600] transition-all inline-block" href="#">Find Trade</a></li>
+<li><a class="text-white font-headline font-bold hover:skew-x-2 hover:text-[#FFD600] transition-all inline-block" href="#">Safety First</a></li>
+<li><a class="text-white font-headline font-bold hover:skew-x-2 hover:text-[#FFD600] transition-all inline-block" href="#">Contact</a></li>
+</ul>
+</div>
+<div class="flex flex-col justify-end text-right md:text-left">
+<p class="text-white/40 text-xs font-body">&copy; 2024 APREO. BUILT FOR THE MODERN FOREMAN.</p>
+</div>
+</div>
+</div>
+</footer>
+</body>
+</html>
